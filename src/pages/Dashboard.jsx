@@ -1,18 +1,34 @@
+import { useMemo } from "react";
+import { useSelector } from "react-redux"
 import ExpenseButton from "../components/ExpenseButton"
 import DashboardStatsCard from "../components/DashboardStatsCard"
 import DashboardTitle from "../components/DashboardTitle"
 import RecentExpensesTable from "../components/RecentExpensesTable"
 import { getCurrentMonthSpending, getTopSpendingCategory, getTotalSpent, getTotalTransactions } from "../utils/helper"
-import { useSelector } from "react-redux"
 
 const Dashboard = () => {
 
 	const expenses = useSelector((state) => state.expenses.expenses);
 
-	const totalSpend = getTotalSpent(expenses);
-	const monthlySpending = getCurrentMonthSpending(expenses);
-	const transactions = getTotalTransactions(expenses);
-	const topSpendingCategory = getTopSpendingCategory(expenses);
+	const totalSpend = useMemo(
+		() => getTotalSpent(expenses),
+		[expenses]
+	);
+
+	const monthlySpending = useMemo(
+		() => getCurrentMonthSpending(expenses),
+		[expenses]
+	);
+
+	const transactions = useMemo(
+		() => getTotalTransactions(expenses),
+		[expenses]
+	);
+
+	const topSpendingCategory = useMemo(
+		() => getTopSpendingCategory(expenses),
+		[expenses]
+	);
 
 	const recentExpenses = expenses.slice(-5).reverse();;
 
